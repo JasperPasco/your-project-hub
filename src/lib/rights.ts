@@ -28,8 +28,6 @@ export function defaultRightsFor(userType: UserType): RightsMap {
   const map = Object.fromEntries(ALL_RIGHTS.map((r) => [r, false])) as RightsMap;
   if (userType === "SUPERADMIN" || userType === "ADMIN") {
     for (const r of ALL_RIGHTS) map[r] = true;
-    if (userType === "ADMIN") map.ADM_USER_MGMT = false; // ADMIN can manage users but cannot touch SUPERADMIN (enforced in service)
-    if (userType === "ADMIN") map.ADM_USER_MGMT = true; // ADMIN does have user mgmt rights, but restricted to non-superadmin
   } else {
     // USER: VIEW only on the four HR modules; no admin
     map.EMP_VIEW = true; map.JH_VIEW = true; map.JOB_VIEW = true; map.DEPT_VIEW = true;
